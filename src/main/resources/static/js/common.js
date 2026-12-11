@@ -46,7 +46,7 @@ async function initShell(active) {
       <a class="brand" href="/index.html#home">
         <span class="mark" aria-hidden="true">۞</span>
         <div><b>قاعدة بيانات وثائق وسجلات المجلس الأعلى للأزهر</b>
-          <div class="small">المحفوظة بمكتبة الأزهر الشريف</div></div>
+          <div class="small">المودعة بمكتبة الأزهر الشريف</div></div>
       </a>
       <div class="user">
         <span class="pill" id="userName">…</span>

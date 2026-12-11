@@ -39,12 +39,12 @@
             <option value="all">كل المداخل</option>
             <option value="title">عنوان الملف / السجل</option>
             <option value="subject">موضوع الوثيقة</option>
-            <option value="year">السنة</option>
+            <option value="year">التاريخ</option>
           </select>
         </div>
         <div>
           <label for="q">قيمة البحث</label>
-          <input class="field" id="q" type="search" placeholder="اكتب عنوان الملف أو موضوع الوثيقة أو السنة…">
+          <input class="field" id="q" type="search" placeholder="اكتب عنوان الملف أو موضوع الوثيقة أو التاريخ…">
         </div>
         <button class="btn lens" type="submit" title="بحث" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
       </div>
@@ -81,6 +81,33 @@
     <div class="tabs gap no-print" id="tabs">
       <button class="tab active" type="button" data-tab="files">الملفات <span class="count" id="countFiles">0</span></button>
       <button class="tab" type="button" data-tab="registers">السجلات <span class="count" id="countRegisters">0</span></button>
+    </div>
+    <div class="refkey gap" id="refKey">
+      <h4>مفتاح رمز الإرجاع</h4>
+      <div class="refkey-row">
+        <span class="refkey-label">أول ملف</span>
+        <code dir="rtl">ج.م.ع / م.أ / ج.ع.أ / $ / 1 / 1</code>
+        <ul>
+          <li><b>ج.م.ع</b> جمهورية مصر العربية</li>
+          <li><b>م.أ</b> مكتبة الأزهر الشريف</li>
+          <li><b>ج.ع.أ</b> المجلس الأعلى للأزهر</li>
+          <li><b>$</b> رمز للملف</li>
+          <li><b>1</b> ترتيب الملف</li>
+          <li><b>1</b> رقم الملف</li>
+        </ul>
+      </div>
+      <div class="refkey-row">
+        <span class="refkey-label">أول سجل</span>
+        <code dir="rtl">ج.م.ع / م.أ / ج.ع.أ / # / 1 / 35</code>
+        <ul>
+          <li><b>ج.م.ع</b> جمهورية مصر العربية</li>
+          <li><b>م.أ</b> مكتبة الأزهر الشريف</li>
+          <li><b>ج.ع.أ</b> المجلس الأعلى للأزهر</li>
+          <li><b>#</b> رمز للسجل</li>
+          <li><b>1</b> ترتيب السجل</li>
+          <li><b>35</b> رقم السجل</li>
+        </ul>
+      </div>
     </div>
     <div id="resultsBody"></div>
     <div class="row gap no-print" id="pagerRow">

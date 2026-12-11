@@ -29,7 +29,7 @@ public class ExportService {
             if (includeFiles) {
                 List<FileDto> rows = inventory.searchFiles(c, 0, InventoryService.MAX_PAGE_SIZE).items();
                 sheet(wb, st, "الملفات", List.of(
-                        col("م", r -> null), col("رقم الملف", FileDto::fileNumber),
+                        col("م", r -> null), col("مكان الحفظ", FileDto::fileNumber),
                         col("رمز الإرجاع", FileDto::referenceCode), col("عنوان الملف", FileDto::title),
                         col("لون الغلاف", FileDto::coverColor), col("مقاس الملف", FileDto::fileSize),
                         col("تاريخ بداية الملف", FileDto::startDate), col("تاريخ نهاية الملف", FileDto::endDate),
@@ -40,7 +40,7 @@ public class ExportService {
             if (includeRegisters) {
                 List<RegisterDto> rows = inventory.searchRegisters(c, 0, InventoryService.MAX_PAGE_SIZE).items();
                 sheet(wb, st, "السجلات", List.of(
-                        col("م", r -> null), col("رقم السجل", RegisterDto::registerNumber),
+                        col("م", r -> null), col("مكان الحفظ", RegisterDto::registerNumber),
                         col("رمز الإرجاع", RegisterDto::referenceCode), col("عنوان السجل", RegisterDto::title),
                         col("اسم المتكاملة الفرعية", RegisterDto::subUnitName),
                         col("صادر / وارد", RegisterDto::direction),

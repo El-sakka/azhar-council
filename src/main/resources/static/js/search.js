@@ -13,7 +13,7 @@ const state = {
 };
 
 const FILE_COLUMNS = [
-  ['رقم الملف', f => val(f.fileNumber)],
+  ['مكان الحفظ', f => val(f.fileNumber)],
   ['رمز الإرجاع', f => val(f.referenceCode), 'ref'],
   ['عنوان الملف', f => val(f.title), 'wide'],
   ['لون الغلاف', f => val(f.coverColor)],
@@ -27,7 +27,7 @@ const FILE_COLUMNS = [
   ['ملاحظات', f => val(f.notes)],
 ];
 const REGISTER_COLUMNS = [
-  ['رقم السجل', r => val(r.registerNumber)],
+  ['مكان الحفظ', r => val(r.registerNumber)],
   ['رمز الإرجاع', r => val(r.referenceCode), 'ref'],
   ['عنوان السجل', r => val(r.title), 'wide'],
   ['اسم المتكاملة الفرعية', r => val(r.subUnitName)],
@@ -134,7 +134,7 @@ function emptyState(text) {
 
 function criteriaText() {
   const parts = [];
-  const fieldLabel = { all: 'كل المداخل', title: 'العنوان', subject: 'الموضوع', year: 'السنة' }[state.field];
+  const fieldLabel = { all: 'كل المداخل', title: 'العنوان', subject: 'الموضوع', year: 'التاريخ' }[state.field];
   if (state.q) parts.push(`${fieldLabel}: «${esc(state.q)}»`);
   if (state.yearFrom || state.yearTo) parts.push(`الفترة: ${esc(state.yearFrom || '…')} – ${esc(state.yearTo || '…')}`);
   return parts.join(' • ');
@@ -163,6 +163,7 @@ async function runSearch() {
 
 async function renderInventory() {
   $('tabs').classList.remove('hidden');
+  $('refKey').classList.remove('hidden');
   $('pagerRow').classList.remove('hidden');
   $('resultsScope').textContent = 'البحث بتاريخ الملف والعنوان — قائمة الحصر ككل';
   $('resultsTitle').textContent = state.tab === 'files'
@@ -202,6 +203,7 @@ async function renderInventory() {
 
 async function renderSubject() {
   $('tabs').classList.add('hidden');
+  $('refKey').classList.add('hidden');
   $('pagerRow').classList.add('hidden');
   const res = await Api.get(`/api/subjects/${state.subjectId}/entries?${criteriaParams()}`);
   state.lastResult = res;
@@ -232,7 +234,7 @@ function exportExcel() {
 
 async function printResults() {
   const head = `<div class="print-head">
-      <h2>قاعدة بيانات وثائق وسجلات المجلس الأعلى للأزهر — المحفوظة بمكتبة الأزهر الشريف</h2>
+      <h2>قاعدة بيانات وثائق وسجلات المجلس الأعلى للأزهر — المودعة بمكتبة الأزهر الشريف</h2>
       <div>تقرير نتائج البحث • ${new Date().toLocaleDateString('ar-EG')}</div></div>`;
   let body;
   if (state.subjectId) {
@@ -290,7 +292,7 @@ function fileView(f) {
     <h2 id="viewerTitle" style="margin-top:12px">${esc(f.title)}</h2>
     <p class="small">رمز الإرجاع: ${val(f.referenceCode)}</p>
     <div class="details">
-      ${detail('رقم الملف', f.fileNumber)}${detail('تاريخ بداية الملف', f.startDate)}${detail('تاريخ نهاية الملف', f.endDate)}
+      ${detail('مكان الحفظ', f.fileNumber)}${detail('تاريخ بداية الملف', f.startDate)}${detail('تاريخ نهاية الملف', f.endDate)}
       ${detail('لون الغلاف', f.coverColor)}${detail('مقاس الملف', f.fileSize)}${detail('عدد الأوراق', f.sheetCount)}
       ${detail('لغة الكتابة', f.language)}${detail('الحالة المادية', f.physicalCondition)}${detail('ملاحظات', f.notes)}
       ${detail('المحتوى الموضوعي', f.subjectContent, true)}
@@ -303,7 +305,7 @@ function registerView(r) {
     <h2 id="viewerTitle" style="margin-top:12px">${esc(r.title)}</h2>
     <p class="small">رمز الإرجاع: ${val(r.referenceCode)}</p>
     <div class="details">
-      ${detail('رقم السجل', r.registerNumber)}${detail('اسم المتكاملة الفرعية', r.subUnitName)}${detail('صادر / وارد', r.direction)}
+      ${detail('مكان الحفظ', r.registerNumber)}${detail('اسم المتكاملة الفرعية', r.subUnitName)}${detail('صادر / وارد', r.direction)}
       ${detail('تاريخ بداية السجل', r.startDate)}${detail('تاريخ نهاية السجل', r.endDate)}${detail('لغة الكتابة', r.language)}
       ${detail('الأوراق المكتوبة', r.writtenSheets)}${detail('الأوراق الفارغة', r.blankSheets)}${detail('نوع الخط', r.scriptType)}
       ${detail('الطول (سم)', r.lengthCm)}${detail('العرض (سم)', r.widthCm)}${detail('الحالة المادية', r.physicalCondition)}
