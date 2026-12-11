@@ -85,6 +85,8 @@
   }
 
   (async () => {
+    // start loading the numbers and subjects while the session is checked, not after
+    const data = Promise.all([Api.get('/api/stats'), Api.get('/api/subjects')]);
     await initShell('home');
     showPage();
     window.addEventListener('hashchange', showPage);
@@ -93,7 +95,7 @@
     link.href = location.origin + '/';
     link.textContent = location.origin + '/';
 
-    const [stats, tree] = await Promise.all([Api.get('/api/stats'), Api.get('/api/subjects')]);
+    const [stats, tree] = await data;
     document.getElementById('statFiles').textContent = stats.fileCount;
     document.getElementById('statRegisters').textContent = stats.registerCount;
     document.getElementById('topics').innerHTML = tree.map(s => `

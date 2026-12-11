@@ -18,10 +18,10 @@ body {
   margin: 0;
   font: 14px/1.6 Tahoma, "Segoe UI", Arial, sans-serif;
   color: var(--ink);
-  background: #e9ece7 url("../img/library-bg.jpg") center / cover fixed;
+  background: #e9ece7 url("../img/library-bg.webp") center / cover fixed;
 }
 /* pages inside the database: the archive photo (background1) */
-body:not(.login-page) { background-image: url("../img/background1.jpg"); }
+body:not(.login-page) { background-image: url("../img/background1.webp"); }
 body::before { /* veil over the background photo so content stays readable */
   content: ""; position: fixed; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(233, 236, 231, .93), rgba(233, 236, 231, .97));
@@ -90,7 +90,7 @@ label { font-size: 12px; color: #6b796f; display: block; margin-bottom: 7px; }
 .login-page::before { display: none; }
 .login-hero { position: relative; color: #fff; padding: 60px 7%; display: flex; flex-direction: column;
   justify-content: center; gap: 26px;
-  background: linear-gradient(120deg, rgba(24, 61, 52, .92), rgba(54, 94, 72, .78)), url("../img/library-bg.jpg") center / cover; }
+  background: linear-gradient(120deg, rgba(24, 61, 52, .92), rgba(54, 94, 72, .78)), url("../img/library-bg.webp") center / cover; }
 .login-hero h1 { font-size: 34px; line-height: 1.7; }
 .login-hero h1 span { color: var(--gold-soft); display: block; font-size: 22px; }
 .login-hero p { color: #d3ddd0; }
@@ -108,7 +108,7 @@ label { font-size: 12px; color: #6b796f; display: block; margin-bottom: 7px; }
 
 /* ---------- home / interface ---------- */
 .hero { border-radius: 14px; color: #fff; padding: 44px;
-  background: linear-gradient(110deg, rgba(33, 74, 64, .9), rgba(33, 74, 64, .5)), url("../img/background1.jpg") center 45% / cover; }
+  background: linear-gradient(110deg, rgba(33, 74, 64, .9), rgba(33, 74, 64, .5)), url("../img/background1.webp") center 45% / cover; }
 .hero .eyebrow { color: #f1d9a0; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
 .hero h2 { line-height: 1.7; font-size: 30px; }
 .hero p { color: #d2ddce; max-width: 680px; }

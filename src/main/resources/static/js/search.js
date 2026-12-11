@@ -358,14 +358,21 @@ function onSubjectChange(level) {
 }
 
 (async () => {
-  await initShell('search');
-  state.tree = await Api.get('/api/subjects');
-  indexTree(state.tree);
-  fillSelect($('subjectMain'), state.tree, 'كل الموضوعات — قائمة الحصر ككل');
-  $('subjectMain').disabled = false;
+  // The session check, the subject tree and the first search are fetched in parallel
+  // instead of one after the other: each request is a round trip to the server.
+  initShell('search');
+  const treeReady = Api.get('/api/subjects').then(tree => {
+    state.tree = tree;
+    indexTree(tree);
+    fillSelect($('subjectMain'), tree, 'كل الموضوعات — قائمة الحصر ككل');
+    $('subjectMain').disabled = false;
+  });
+  // A subject link (?subject=…) needs the tree to validate the id; plain inventory search does not.
+  const wantsSubject = new URLSearchParams(location.search).has('subject');
+  if (wantsSubject) await treeReady;
   readUrl();
   writeForm();
-  showSubjectInSelects(state.subjectId);
+  if (!wantsSubject) runSearch();
 
   $('subjectMain').addEventListener('change', () => onSubjectChange('main'));
   $('subjectSub').addEventListener('change', () => onSubjectChange('sub'));
@@ -408,5 +415,7 @@ function onSubjectChange(level) {
     else if (e.key === '-') setZoom(viewer.zoom - 0.1);
   });
 
-  runSearch();
+  await treeReady;
+  if (!state.subjectId || state.byId.has(state.subjectId)) showSubjectInSelects(state.subjectId);
+  if (wantsSubject) runSearch();
 })();
