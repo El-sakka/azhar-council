@@ -273,7 +273,7 @@ async function openViewer(index) {
   $('viewNext').disabled = index === state.viewList.length - 1;
   const box = $('viewerContent');
   const token = ++viewer.token;   // ignore responses that arrive after the user moved on
-  box.innerHTML = '<p class="small">جارٍ التحميل…</p>';
+  box.innerHTML = loader('جارٍ تحميل التسجيلة…');
   let html;
   try {
     if (!item.id && item.entry) html = entryView(item.entry);

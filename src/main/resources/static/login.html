@@ -61,6 +61,8 @@
       if (!username || !password) { error.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور'; return; }
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
+      const label = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner sm"></span>جارٍ الدخول…';
       try {
         await Api.post('/api/auth/login', { username, password });
         location.replace('/index.html');
@@ -68,6 +70,7 @@
         error.textContent = err.message;
       } finally {
         btn.disabled = false;
+        btn.innerHTML = label;
       }
     });
   </script>

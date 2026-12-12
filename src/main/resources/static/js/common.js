@@ -1,6 +1,43 @@
 /* Shared helpers: API calls, session guard, page header & navigation. */
+/** Loading indicator: a thin bar at the top while any request runs, and a notice if it takes long. */
+const Loading = {
+  pending: 0,
+  el(id, html) {
+    let el = document.getElementById(id);
+    if (!el) { el = document.createElement('div'); el.id = id; el.innerHTML = html; document.body.appendChild(el); }
+    return el;
+  },
+  start() {
+    if (++this.pending > 1) return;
+    this.barTimer = setTimeout(() => this.el('pageProgress', '').classList.add('on'), 150);
+    this.slowTimer = setTimeout(() => {
+      this.el('slowNotice', '<span class="spinner sm"></span><span>جارٍ تشغيل الخادم… قد يستغرق ذلك حتى دقيقة في أول زيارة</span>')
+        .classList.remove('hidden');
+    }, 5000);
+  },
+  end() {
+    if (--this.pending > 0) return;
+    clearTimeout(this.barTimer); clearTimeout(this.slowTimer);
+    document.getElementById('pageProgress')?.classList.remove('on');
+    document.getElementById('slowNotice')?.classList.add('hidden');
+  },
+};
+
+/** Spinner with a message, for areas that are still empty while their data loads. */
+function loader(text) {
+  return `<div class="loader"><span class="spinner"></span><span>${text}</span></div>`;
+}
+
 const Api = {
   async request(url, options = {}) {
+    Loading.start();
+    try {
+      return await this.send(url, options);
+    } finally {
+      Loading.end();
+    }
+  },
+  async send(url, options) {
     const res = await fetch(url, {
       credentials: 'same-origin',
       headers: { 'Accept': 'application/json', ...(options.body ? { 'Content-Type': 'application/json' } : {}) },

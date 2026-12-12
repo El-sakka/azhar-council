@@ -159,7 +159,36 @@ td.wide { min-width: 220px; }
 .empty { text-align: center; padding: 50px 20px; color: var(--muted); }
 .empty .icon { font-size: 38px; color: #b6c1af; }
 .pager { display: flex; gap: 6px; align-items: center; }
-.loading { opacity: .5; pointer-events: none; }
+
+/* ---------- loading indicators ---------- */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slide { from { right: -40%; } to { right: 100%; } }
+.spinner { display: inline-block; width: 30px; height: 30px; border-radius: 50%; vertical-align: middle;
+  border: 3px solid rgba(33, 74, 64, .15); border-top-color: var(--green); animation: spin .8s linear infinite; }
+.spinner.sm { width: 16px; height: 16px; border-width: 2px; }
+.btn .spinner { border-color: rgba(255, 255, 255, .35); border-top-color: #fff; margin-inline-end: 6px; }
+.topics > .loader { grid-column: 1 / -1; background: rgba(255, 255, 255, .9); border-radius: 12px; padding: 30px 20px; }
+.loader { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 50px 20px; color: var(--muted); }
+/* results being refreshed: fade the old rows and show a spinner over them */
+.loading { position: relative; pointer-events: none; }
+.loading > * { opacity: .45; transition: opacity .15s; }
+.loading::after { content: ""; position: absolute; top: 150px; left: 50%; margin-left: -20px; width: 40px; height: 40px;
+  border-radius: 50%; border: 3px solid rgba(33, 74, 64, .15); border-top-color: var(--green);
+  background: rgba(255, 255, 255, .85); box-shadow: 0 0 0 8px rgba(255, 255, 255, .85); animation: spin .8s linear infinite; }
+/* thin gold bar at the top of the page while any request is running */
+#pageProgress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100; overflow: hidden;
+  pointer-events: none; opacity: 0; transition: opacity .2s; }
+#pageProgress.on { opacity: 1; }
+#pageProgress::before { content: ""; position: absolute; top: 0; bottom: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-soft), transparent); animation: slide 1.2s ease-in-out infinite; }
+/* shown when a request takes long (the free server is waking up) */
+#slowNotice { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex;
+  align-items: center; gap: 10px; background: var(--green); color: #fff; padding: 10px 18px; border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2); font-size: 13px; }
+#slowNotice .spinner { border-color: rgba(255, 255, 255, .35); border-top-color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .loading::after, #pageProgress::before { animation-duration: 2.4s; }
+}
 
 /* ---------- record viewer (zoom / previous / next / end view) ---------- */
 .overlay { position: fixed; inset: 0; background: rgba(20, 38, 31, .55); display: grid; place-items: center;
